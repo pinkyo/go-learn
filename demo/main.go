@@ -1,6 +1,9 @@
 package main
 
-import "fmt"
+import (
+	"context"
+	"fmt"
+)
 
 func main() {
 	// ch1 := make(chan int, 1)
@@ -40,4 +43,14 @@ func main() {
 	slice[0] = 1000
 	fmt.Println(arr)
 	fmt.Println(slice)
+	fmt.Println(*test())
+	ctx := context.Background()
+	ctx = context.WithValue(ctx, "test", 1)
+	ctx = context.WithValue(ctx, "test", 2)
+	fmt.Println(ctx.Value("test"))
+}
+
+func test() *int {
+	a := 1
+	return &a
 }
