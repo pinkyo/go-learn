@@ -80,10 +80,3 @@ func maxRevenue(positions []int, revenue []int, gap int, boost int) int64 {
 
 // impossible 表示该状态不可达。
 const impossible = math.MinInt64 / 4
-
-func max(a, b int64) int64 {
-	if a > b {
-		return a
-	}
-	return b
-}
